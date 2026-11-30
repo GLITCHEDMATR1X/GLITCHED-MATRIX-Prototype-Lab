@@ -35,13 +35,14 @@
     @media(max-width:1080px){.updates-panel{max-height:none}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:720px){.project-grid{grid-template-columns:1fr}.release-card{grid-template-columns:1fr}.hero-copy{margin-top:-56px}.nav{font-size:.9rem}}
   </style>
+  <style>.pano-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}.pano-card{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#050505;color:inherit;font:inherit;cursor:pointer;text-align:left}.pano-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.pano-card span{display:block;padding:9px 11px;font-weight:700;font-size:.92rem}.pano-card:hover,.pano-card:focus-visible{border-color:#ff3e3e}.pano-viewer{position:fixed;inset:0;z-index:1000;background:#000}.pano-viewer[hidden]{display:none}.pano-viewer canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.pano-viewer canvas:active{cursor:grabbing}.pano-bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:14px;align-items:center;padding:12px 16px;background:rgba(10,4,5,.82);color:#f2eeee}.pano-note{flex:1;min-width:0;opacity:.75;font-size:.9rem}.pano-close{flex:none;border:1px solid #ff3e3e;background:transparent;color:#f2eeee;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}</style>
 </head>
 <body>
   <div class="page-backdrop"></div><div class="grid-overlay"></div><div class="noise-overlay"></div><div class="scanlines"></div>
 
   <header class="topbar shell">
     <div class="brand-block"><span class="micro overline">GLITCHED MATRIX</span><a class="brand-wordmark" href="#top">PROTOTYPE <span>LAB</span></a></div>
-    <nav class="nav" aria-label="Primary navigation"><a href="#about">About</a><a href="#projects">Prototypes</a><a href="#play">Play</a><a href="#media">Media</a><a href="#updatesPanel">Patch Notes</a><a href="#links">Links</a></nav>
+    <nav class="nav" aria-label="Primary navigation"><a href="#about">About</a><a href="#projects">Prototypes</a><a href="#play">Play</a><a href="#views360">360°</a><a href="#media">Media</a><a href="#updatesPanel">Patch Notes</a><a href="#links">Links</a></nav>
   </header>
 
   <main id="top" class="shell main-shell">
@@ -104,6 +105,24 @@
           <span class="section-label">Play the Releases</span><h2>The public catalog lives on itch.io</h2>
           <p>Standalone releases and public experiments are collected on the GLITCHED MATRIX itch.io profile while larger connected work continues inside the Prototype Lab.</p>
           <div class="release-card"><div><h3>GLITCHED MATRIX on itch.io</h3><p>Browse current games, experiments, educational projects, and downloadable builds.</p></div><a class="btn btn-primary" href="https://glitched-matrix.itch.io/" target="_blank" rel="noopener noreferrer">Open the library ↗</a></div>
+        </section>
+
+        <section id="views360" class="panel content-card">
+          <span class="section-label">360° Views</span><h2>Look around inside HoloShell</h2>
+          <p>Pick a world, then drag to look around. Each view loads only when you open it.</p>
+          <div id="panoGrid" class="pano-grid">
+            <button type="button" class="pano-card" data-key="hub" data-pano="assets/360/hub.webp" data-name="Observatory"><img src="assets/360/hub_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Observatory</span></button>
+            <button type="button" class="pano-card" data-key="frontier" data-pano="assets/360/frontier.webp" data-name="Frontier"><img src="assets/360/frontier_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Frontier</span></button>
+            <button type="button" class="pano-card" data-key="signal_bastion" data-pano="assets/360/signal_bastion.webp" data-name="Signal Bastion"><img src="assets/360/signal_bastion_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Signal Bastion</span></button>
+            <button type="button" class="pano-card" data-key="aether_reach" data-pano="assets/360/aether_reach.webp" data-name="Aether Reach"><img src="assets/360/aether_reach_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Aether Reach</span></button>
+            <button type="button" class="pano-card" data-key="ruin_meridian" data-pano="assets/360/ruin_meridian.webp" data-name="Ruin Meridian"><img src="assets/360/ruin_meridian_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Ruin Meridian</span></button>
+            <button type="button" class="pano-card" data-key="venus" data-pano="assets/360/venus.webp" data-name="Venus"><img src="assets/360/venus_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Venus</span></button>
+            <button type="button" class="pano-card" data-key="void_fleet" data-pano="assets/360/void_fleet.webp" data-name="Void Fleet"><img src="assets/360/void_fleet_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Void Fleet</span></button>
+            <button type="button" class="pano-card" data-key="aqua_abyss" data-pano="assets/360/aqua_abyss.webp" data-name="Aqua Abyss"><img src="assets/360/aqua_abyss_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Aqua Abyss</span></button>
+            <button type="button" class="pano-card" data-key="verdant_canopy" data-pano="assets/360/verdant_canopy.webp" data-name="Verdant Canopy"><img src="assets/360/verdant_canopy_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Verdant Canopy</span></button>
+            <button type="button" class="pano-card" data-key="campaign_merge" data-pano="assets/360/campaign_merge.webp" data-name="Campaign Merge"><img src="assets/360/campaign_merge_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Campaign Merge</span></button>
+            <button type="button" class="pano-card" data-key="conquest_merge" data-pano="assets/360/conquest_merge.webp" data-name="Conquest Merge"><img src="assets/360/conquest_merge_thumb.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Conquest Merge</span></button>
+          </div>
         </section>
 
         <section id="media" class="panel content-card media-section">
@@ -180,5 +199,10 @@
   })();
   </script>
   <script src="assets/js/youtube_soundtrack.js?v=20261130-collage" defer></script>
+  <div id="panoViewer" class="pano-viewer" role="dialog" aria-modal="true" aria-label="360 degree view" hidden>
+    <canvas></canvas>
+    <div class="pano-bar"><strong class="pano-title"></strong><span class="pano-note">Drag to look · scroll to zoom · Esc to close</span><button type="button" class="pano-close">Close</button></div>
+  </div>
+  <script src="assets/js/pano_viewer.js?v=1" defer></script>
 </body>
 </html>
